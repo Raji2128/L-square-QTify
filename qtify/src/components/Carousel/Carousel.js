@@ -16,6 +16,10 @@ export default function Carousel({ data = [], renderItem }) {
     setIsEnd(swiper.isEnd);
   };
 
+  // Changing the key remounts Swiper whenever the data changes,
+  // so the virtual slides are rebuilt from the loaded items.
+  const swiperKey = data.map((item, index) => item.id ?? index).join("-");
+
   return (
     <div className={styles.carousel}>
       {!isBeginning && (
@@ -23,6 +27,7 @@ export default function Carousel({ data = [], renderItem }) {
       )}
 
       <Swiper
+        key={swiperKey}
         modules={[Virtual]}
         virtual={{ addSlidesBefore: 0, addSlidesAfter: data.length }}
         slidesPerView={2}
