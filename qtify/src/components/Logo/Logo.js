@@ -1,15 +1,7 @@
 import React from "react";
-import Logo from "../Logo/Logo";
-import Search from "../Search/Search";
-import Button from "../Button/Button";
-import styles from "./Navbar.module.css";
+import logo from "../../assets/logo.png";
+import styles from "./Logo.module.css";
 
-export default function Navbar() {
-  return (
-    <nav className={styles.navbar}>
-      <Logo />
-      <Search />
-      <Button text="Give Feedback" />
-    </nav>
-  );
+export default function Logo() {
+  return <img className={styles.logo} src={logo} alt="QTify logo" />;
 }
